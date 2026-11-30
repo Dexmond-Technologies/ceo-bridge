@@ -1,0 +1,550 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CEO BRIDGE // Executive Command Console</title>
+<style>
+  :root {
+    --bg0: #020810;
+    --bg1: #04101e;
+    --cyan: #00f5ff;
+    --sky: #4dd2ff;
+    --emerald: #3ef0a0;
+    --amber: #ffd24d;
+    --violet: #c77dff;
+    --rose: #ff5ca8;
+    --text: #effeff;
+    --muted: #8cc0d4;
+    --mono: "JetBrains Mono", "Noto Sans Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body {
+    height: 100%;
+    background: radial-gradient(circle at 20% 0%, #072238 0%, #020913 55%, #01050b 100%);
+    color: var(--text);
+    font-family: var(--mono);
+    overflow: hidden;
+  }
+  .frame {
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+  }
+  .header {
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    align-items: center;
+    padding: 8px 14px;
+    background: linear-gradient(90deg, rgba(2, 9, 19, 0.90), rgba(4, 15, 29, 0.84));
+    border-top: 1px solid rgba(0, 245, 255, 0.22);
+    border-bottom: 1px solid rgba(0, 245, 255, 0.55);
+    border-left: 3px solid var(--cyan);
+    box-shadow: 0 2px 18px rgba(0, 245, 255, 0.14);
+  }
+  .brand-title {
+    color: var(--cyan);
+    font-size: 14px;
+    font-weight: 800;
+    letter-spacing: 1.6px;
+    text-shadow: 0 0 12px rgba(0, 245, 255, 0.7);
+  }
+  .brand-sub {
+    color: #6eaec4;
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 0.9px;
+    margin-top: 2px;
+  }
+  .clock-box {
+    text-align: center;
+    padding: 0 18px;
+    border-left: 1px solid rgba(0, 245, 255, 0.22);
+    border-right: 1px solid rgba(0, 245, 255, 0.22);
+  }
+  .clock-time {
+    font-size: 18px;
+    font-weight: 800;
+    letter-spacing: 1.4px;
+    font-variant-numeric: tabular-nums;
+    text-shadow: 0 0 12px rgba(0, 245, 255, 0.6);
+  }
+  .clock-date {
+    color: #00d8e8;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 1.4px;
+  }
+  .header-right {
+    display: flex;
+    justify-content: flex-end;
+    gap: 6px;
+    flex-wrap: wrap;
+  }
+  .hbtn {
+    font-family: var(--mono);
+    color: var(--cyan);
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 0.9px;
+    background: rgba(6, 24, 42, 0.78);
+    border: 1px solid rgba(0, 245, 255, 0.58);
+    border-top: 2px solid var(--cyan);
+    padding: 6px 11px;
+    cursor: pointer;
+    transition: all 90ms ease;
+  }
+  .hbtn:hover {
+    background: rgba(0, 245, 255, 0.24);
+    border-color: #9bfaff;
+    color: #ffffff;
+    box-shadow: 0 0 14px rgba(0, 245, 255, 0.55);
+  }
+  .matrix {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    padding: 7px 10px 8px 10px;
+    overflow-y: auto;
+  }
+  .band {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    min-height: 92px;
+  }
+  .rail {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding: 1px 2px;
+  }
+  .rail-title {
+    flex: 1;
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 1.6px;
+  }
+  .rail-meta {
+    color: rgba(122, 190, 214, 0.58);
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 1.4px;
+  }
+  .grid {
+    flex: 1;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+    gap: 6px;
+  }
+  .tile {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    text-decoration: none;
+    color: inherit;
+    background: linear-gradient(180deg, rgba(4, 15, 28, 0.78), rgba(2, 8, 17, 0.68));
+    border: 1px solid rgba(0, 245, 255, 0.20);
+    border-top: 2px solid var(--accent, var(--cyan));
+    border-left: 2px solid var(--accent, var(--cyan));
+    padding: 9px 11px 10px 11px;
+    cursor: pointer;
+    transition: all 95ms ease;
+    position: relative;
+  }
+  .tile:hover {
+    background: linear-gradient(180deg, rgba(0, 245, 255, 0.22), rgba(4, 24, 44, 0.84));
+    border-color: var(--cyan);
+    box-shadow: 0 0 16px rgba(0, 245, 255, 0.36), inset 0 0 18px rgba(0, 245, 255, 0.18);
+  }
+  .tile-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px;
+  }
+  .tile-code {
+    color: rgba(0, 245, 255, 0.52);
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 1px;
+  }
+  .tile-tag {
+    background: rgba(0, 245, 255, 0.10);
+    border: 1px solid rgba(0, 245, 255, 0.42);
+    padding: 1px 5px;
+    color: var(--cyan);
+    font-size: 9px;
+    font-weight: 800;
+    letter-spacing: 0.8px;
+  }
+  .tile-name {
+    font-size: 13px;
+    font-weight: 800;
+    letter-spacing: 0.3px;
+    margin-top: 8px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .tile-sub {
+    color: var(--muted);
+    font-size: 10.5px;
+    margin-top: 2px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 6px 14px;
+    background: rgba(2, 8, 16, 0.90);
+    border-top: 1px solid rgba(0, 245, 255, 0.36);
+    font-size: 10.5px;
+  }
+  .status-msg { color: var(--cyan); font-weight: 700; letter-spacing: 0.6px; }
+  .hint-msg { color: #669bb2; font-weight: 600; letter-spacing: 0.8px; }
+
+  .accent-cyan    { --accent: var(--cyan);    color: var(--cyan); }
+  .accent-sky     { --accent: var(--sky);     color: var(--sky); }
+  .accent-emerald { --accent: var(--emerald); color: var(--emerald); }
+  .accent-amber   { --accent: var(--amber);   color: var(--amber); }
+  .accent-violet  { --accent: var(--violet);  color: var(--violet); }
+  .accent-rose    { --accent: var(--rose);    color: var(--rose); }
+
+  /* Config Modal */
+  .modal-backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(1, 5, 11, 0.84);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    z-index: 999;
+    padding: 20px;
+  }
+  .modal-backdrop.open { display: flex; }
+  .modal {
+    width: min(880px, 100%);
+    height: min(82vh, 720px);
+    display: flex;
+    flex-direction: column;
+    background: #030d19;
+    border: 1px solid var(--cyan);
+    border-top: 3px solid var(--cyan);
+    box-shadow: 0 0 36px rgba(0, 245, 255, 0.25);
+  }
+  .modal-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px 14px;
+    border-bottom: 1px solid rgba(0, 245, 255, 0.3);
+  }
+  .modal-head h2 { font-size: 13px; color: var(--cyan); letter-spacing: 1.4px; }
+  .modal-body { flex: 1; display: flex; flex-direction: column; padding: 12px 14px; gap: 8px; }
+  .modal-body p { font-size: 11px; color: var(--muted); }
+  textarea#cfgEditor {
+    flex: 1;
+    width: 100%;
+    background: #01060d;
+    color: #c2fbff;
+    border: 1px solid rgba(0, 245, 255, 0.35);
+    padding: 10px;
+    font-family: var(--mono);
+    font-size: 11.5px;
+    resize: none;
+    outline: none;
+  }
+  .modal-foot {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 14px;
+    border-top: 1px solid rgba(0, 245, 255, 0.3);
+  }
+  .err { color: var(--rose); font-size: 11px; }
+</style>
+</head>
+<body>
+<div class="frame">
+  <header class="header">
+    <div>
+      <div class="brand-title" id="brandTitle">■ CEO BRIDGE // COMMAND CONSOLE</div>
+      <div class="brand-sub" id="brandSub">EXECUTIVE WORKSPACE // CUSTOM LINKS &amp; APPS</div>
+    </div>
+    <div class="clock-box">
+      <div class="clock-time" id="clockTime">--:--:--</div>
+      <div class="clock-date" id="clockDate">---</div>
+    </div>
+    <div class="header-right">
+      <button class="hbtn" id="btnEdit">EDIT LINKS (JSON)</button>
+      <button class="hbtn" id="btnExport">EXPORT DECK.JSON</button>
+      <button class="hbtn" id="btnImport">IMPORT</button>
+      <input type="file" id="fileInput" accept=".json,application/json" style="display:none">
+    </div>
+  </header>
+
+  <main class="matrix" id="matrix"></main>
+
+  <footer class="footer">
+    <div class="status-msg" id="statusMsg">[READY] SYS &gt; EXECUTIVE COMMAND BRIDGE ONLINE</div>
+    <div class="hint-msg">CEO BRIDGE • EDIT LINKS LIVE OR EXPORT TO ~/.config/ceo-bridge/deck.json</div>
+  </footer>
+</div>
+
+<div class="modal-backdrop" id="modalBackdrop">
+  <div class="modal">
+    <div class="modal-head">
+      <h2>■ EDIT DECK.JSON // CUSTOMIZE YOUR LINKS &amp; SECTIONS</h2>
+      <button class="hbtn" id="btnClose">CLOSE</button>
+    </div>
+    <div class="modal-body">
+      <p>Edit titles, sections, accents (cyan, sky, emerald, amber, violet, rose), and tile targets below. Saved locally in your browser and exportable directly to <code>~/.config/ceo-bridge/deck.json</code> for the native Linux GNOME wallpaper HUD.</p>
+      <textarea id="cfgEditor" spellcheck="false"></textarea>
+      <div class="err" id="cfgErr"></div>
+    </div>
+    <div class="modal-foot">
+      <button class="hbtn" id="btnReset">RESET DEFAULT</button>
+      <div style="display:flex;gap:8px;">
+        <button class="hbtn" id="btnSave">SAVE &amp; APPLY</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+const STORAGE_KEY = 'ceo_bridge_deck_v1';
+const ACCENT_MAP = {
+  cyan: '#00f5ff',
+  sky: '#4dd2ff',
+  emerald: '#3ef0a0',
+  amber: '#ffd24d',
+  violet: '#c77dff',
+  rose: '#ff5ca8',
+};
+
+const DEFAULT_DECK = {
+  brand: {
+    title: '■ CEO BRIDGE // COMMAND CONSOLE',
+    subtitle: 'EXECUTIVE WORKSPACE // CUSTOM LINKS, WEBAPPS & OPS',
+    readyMessage: '[READY] SYS > EXECUTIVE COMMAND BRIDGE ONLINE',
+  },
+  sections: [
+    {
+      id: 'comms', title: '01 // COMMS, MAIL & MEETINGS', meta: 'CHANNEL MATRIX', accent: 'cyan',
+      tiles: [
+        { code: '01', name: 'Mail',     tag: 'WEB',  sub: 'Executive Inbox',        type: 'url', target: 'https://mail.google.com' },
+        { code: '02', name: 'Calendar', tag: 'CAL',  sub: 'Schedule & Briefings',   type: 'url', target: 'https://calendar.google.com' },
+        { code: '03', name: 'Slack',    tag: 'CHAT', sub: 'Team Channels & DMs',    type: 'url', target: 'https://app.slack.com' },
+        { code: '04', name: 'Meet',     tag: 'CALL', sub: 'Instant Video Room',     type: 'url', target: 'https://meet.google.com' },
+        { code: '05', name: 'Zoom',     tag: 'CALL', sub: 'Executive Video Calls',  type: 'url', target: 'https://zoom.us/join' },
+        { code: '06', name: 'LinkedIn', tag: 'NET',  sub: 'Founder Network & Feed', type: 'url', target: 'https://www.linkedin.com' },
+      ],
+    },
+    {
+      id: 'deals', title: '02 // FINANCE, DEALS & CRM', meta: 'REVENUE CORE', accent: 'sky',
+      tiles: [
+        { code: '07', name: 'Stripe',     tag: 'REV',  sub: 'MRR, Payouts & Billing', type: 'url', target: 'https://dashboard.stripe.com' },
+        { code: '08', name: 'CRM',        tag: 'DEAL', sub: 'Pipeline & Accounts',    type: 'url', target: 'https://app.hubspot.com' },
+        { code: '09', name: 'Notion',     tag: 'DOCS', sub: 'Company Wiki & Specs',   type: 'url', target: 'https://www.notion.so' },
+        { code: '10', name: 'Drive',      tag: 'FILE', sub: 'Contracts & Data Room',  type: 'url', target: 'https://drive.google.com' },
+        { code: '11', name: 'Linear',     tag: 'ROAD', sub: 'Roadmap & Sprints',      type: 'url', target: 'https://linear.app' },
+        { code: '12', name: 'Pitch Deck', tag: 'SLD',  sub: 'Investor Slides',        type: 'url', target: 'https://docs.google.com/presentation' },
+      ],
+    },
+    {
+      id: 'ai', title: '03 // AI, ANALYTICS & INTELLIGENCE', meta: 'NEURAL & METRICS', accent: 'emerald',
+      tiles: [
+        { code: '13', name: 'AI Assistant', tag: 'LLM',  sub: 'Research & Drafting',   type: 'url', target: 'https://chatgpt.com' },
+        { code: '14', name: 'Claude',       tag: 'LLM',  sub: 'Strategy & Writing',    type: 'url', target: 'https://claude.ai' },
+        { code: '15', name: 'Analytics',    tag: 'KPI',  sub: 'Product Telemetry',     type: 'url', target: 'https://app.posthog.com' },
+        { code: '16', name: 'GitHub',       tag: 'CODE', sub: 'Repos & Releases',      type: 'url', target: 'https://github.com' },
+        { code: '17', name: 'Figma',        tag: 'UI',   sub: 'Design & Brand Assets', type: 'url', target: 'https://www.figma.com' },
+        { code: '18', name: 'Perplexity',   tag: 'SCAN', sub: 'Market & Competitor',   type: 'url', target: 'https://www.perplexity.ai' },
+      ],
+    },
+    {
+      id: 'sec', title: '04 // SECURITY, CLOUD & INFRASTRUCTURE', meta: 'ZERO-TRUST OPS', accent: 'amber',
+      tiles: [
+        { code: '19', name: 'Bitwarden',  tag: 'PASS',  sub: 'Password Vault',      type: 'url', target: 'https://vault.bitwarden.com' },
+        { code: '20', name: 'Cloudflare', tag: 'EDGE',  sub: 'DNS, WAF & Tunnels',  type: 'url', target: 'https://dash.cloudflare.com' },
+        { code: '21', name: 'AWS',        tag: 'INFRA', sub: 'Cloud & Billing',     type: 'url', target: 'https://console.aws.amazon.com' },
+        { code: '22', name: 'Tailscale',  tag: 'MESH',  sub: 'Private Mesh Admin',  type: 'url', target: 'https://login.tailscale.com/admin' },
+        { code: '23', name: 'Status',     tag: 'UP',    sub: 'Uptime & Incidents',  type: 'url', target: 'https://www.githubstatus.com' },
+        { code: '24', name: 'Dexmond',    tag: 'WEB',   sub: 'Open-Source Bridge',  type: 'url', target: 'https://github.com/Dexmond-Technologies/ceo-bridge' },
+      ],
+    },
+  ],
+};
+
+let currentDeck = DEFAULT_DECK;
+
+function toast(msg) {
+  const el = document.getElementById('statusMsg');
+  const t = new Date().toTimeString().slice(0, 8);
+  el.textContent = `[${t}] ${msg}`;
+}
+
+function render(deck) {
+  currentDeck = deck;
+  document.getElementById('brandTitle').textContent = (deck.brand && deck.brand.title) || DEFAULT_DECK.brand.title;
+  document.getElementById('brandSub').textContent = (deck.brand && deck.brand.subtitle) || DEFAULT_DECK.brand.subtitle;
+  document.getElementById('statusMsg').textContent = (deck.brand && deck.brand.readyMessage) || DEFAULT_DECK.brand.readyMessage;
+
+  const matrix = document.getElementById('matrix');
+  matrix.innerHTML = '';
+
+  (deck.sections || []).forEach(sec => {
+    const accent = ACCENT_MAP[sec.accent] ? sec.accent : 'cyan';
+    const band = document.createElement('section');
+    band.className = 'band';
+
+    const rail = document.createElement('div');
+    rail.className = `rail accent-${accent}`;
+    rail.innerHTML = `<span>▪</span><span class="rail-title"></span><span class="rail-meta"></span>`;
+    rail.querySelector('.rail-title').textContent = sec.title || '';
+    rail.querySelector('.rail-meta').textContent = sec.meta || '';
+    band.appendChild(rail);
+
+    const grid = document.createElement('div');
+    grid.className = 'grid';
+
+    (sec.tiles || []).forEach(tile => {
+      const isHttp = /^https?:\/\//i.test(tile.target || '');
+      const el = document.createElement(isHttp ? 'a' : 'div');
+      el.className = `tile accent-${accent}`;
+      if (isHttp) {
+        el.href = tile.target;
+        el.target = '_blank';
+        el.rel = 'noopener noreferrer';
+      }
+      el.innerHTML = `
+        <div class="tile-top">
+          <span class="tile-code"></span>
+          <span class="tile-tag"></span>
+        </div>
+        <div>
+          <div class="tile-name"></div>
+          <div class="tile-sub"></div>
+        </div>
+      `;
+      el.querySelector('.tile-code').textContent = tile.code || '--';
+      el.querySelector('.tile-tag').textContent = tile.tag || (tile.type || 'LINK').toUpperCase();
+      el.querySelector('.tile-name').textContent = tile.name || 'Untitled';
+      el.querySelector('.tile-sub').textContent = tile.sub || tile.target || '';
+      el.addEventListener('click', () => {
+        if (!isHttp && tile.type === 'edit-config') {
+          openEditor();
+          return;
+        }
+        toast(`EXEC > ${(tile.name || '').toUpperCase()} // ${tile.target || tile.type || ''}`);
+      });
+      grid.appendChild(el);
+    });
+
+    band.appendChild(grid);
+    matrix.appendChild(band);
+  });
+}
+
+function updateClock() {
+  const now = new Date();
+  document.getElementById('clockTime').textContent = now.toTimeString().slice(0, 8);
+  document.getElementById('clockDate').textContent = now.toLocaleDateString(undefined, {
+    weekday: 'short', month: 'short', day: '2-digit'
+  }).toUpperCase();
+}
+
+function openEditor() {
+  document.getElementById('cfgErr').textContent = '';
+  document.getElementById('cfgEditor').value = JSON.stringify(currentDeck, null, 2);
+  document.getElementById('modalBackdrop').classList.add('open');
+}
+
+function closeEditor() {
+  document.getElementById('modalBackdrop').classList.remove('open');
+}
+
+document.getElementById('btnEdit').addEventListener('click', openEditor);
+document.getElementById('btnClose').addEventListener('click', closeEditor);
+document.getElementById('btnSave').addEventListener('click', () => {
+  try {
+    const parsed = JSON.parse(document.getElementById('cfgEditor').value);
+    if (!Array.isArray(parsed.sections)) throw new Error('Missing "sections" array');
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(parsed));
+    render(parsed);
+    closeEditor();
+    toast('CFG > SAVED CUSTOM DECK');
+  } catch (e) {
+    document.getElementById('cfgErr').textContent = `Invalid JSON: ${e.message}`;
+  }
+});
+document.getElementById('btnReset').addEventListener('click', () => {
+  localStorage.removeItem(STORAGE_KEY);
+  render(DEFAULT_DECK);
+  document.getElementById('cfgEditor').value = JSON.stringify(DEFAULT_DECK, null, 2);
+  toast('CFG > RESET TO DEFAULT DECK');
+});
+document.getElementById('btnExport').addEventListener('click', () => {
+  const blob = new Blob([JSON.stringify(currentDeck, null, 2)], { type: 'application/json' });
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = 'deck.json';
+  a.click();
+  URL.revokeObjectURL(a.href);
+  toast('EXPORT > DOWNLOADED deck.json');
+});
+document.getElementById('btnImport').addEventListener('click', () => {
+  document.getElementById('fileInput').click();
+});
+document.getElementById('fileInput').addEventListener('change', (ev) => {
+  const file = ev.target.files[0];
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = () => {
+    try {
+      const parsed = JSON.parse(reader.result);
+      if (!Array.isArray(parsed.sections)) throw new Error('Missing "sections" array');
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(parsed));
+      render(parsed);
+      toast(`IMPORT > LOADED ${file.name}`);
+    } catch (e) {
+      toast(`ERR > ${e.message}`);
+    }
+  };
+  reader.readAsText(file);
+});
+
+async function boot() {
+  updateClock();
+  setInterval(updateClock, 1000);
+
+  const saved = localStorage.getItem(STORAGE_KEY);
+  if (saved) {
+    try {
+      render(JSON.parse(saved));
+      return;
+    } catch (_e) {}
+  }
+
+  try {
+    const resp = await fetch('../config/deck.example.json');
+    if (resp.ok) {
+      render(await resp.json());
+      return;
+    }
+  } catch (_e) {}
+
+  render(DEFAULT_DECK);
+}
+
+boot();
+</script>
+</body>
+</html>

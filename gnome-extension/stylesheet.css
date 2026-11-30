@@ -1,0 +1,456 @@
+/* CEO Bridge — Futuristic Squared Edge-to-Edge Touch-Deck HUD
+ * Native GNOME Shell St stylesheet (Arctic Cyan Overdrive)
+ * Zero outer frame, 100% squared 0px geometry, seamless wallpaper glass blend.
+ */
+
+.ceo-deck-frame {
+    background-gradient-direction: vertical;
+    background-gradient-start: rgba(1, 6, 14, 0.28);
+    background-gradient-end: rgba(1, 4, 10, 0.44);
+    border: none;
+    border-radius: 0px;
+    box-shadow: none;
+    padding: 0px;
+    spacing: 0px;
+}
+
+.ceo-hud-header {
+    background-gradient-direction: horizontal;
+    background-gradient-start: rgba(2, 9, 19, 0.78);
+    background-gradient-end: rgba(4, 15, 29, 0.72);
+    border: none;
+    border-top: 1px solid rgba(0, 245, 255, 0.22);
+    border-bottom: 1px solid rgba(0, 245, 255, 0.55);
+    border-left: 3px solid #00f5ff;
+    border-radius: 0px;
+    box-shadow: 0 2px 18px rgba(0, 245, 255, 0.14);
+    padding: 7px 12px;
+}
+
+.ceo-brand-title {
+    font-family: "Comfortaa", "Noto Sans Mono", monospace;
+    color: #00f5ff;
+    font-size: 12pt;
+    font-weight: 800;
+    letter-spacing: 1.6px;
+    text-shadow: 0 0 12px rgba(0, 245, 255, 0.7);
+}
+
+.ceo-brand-sub {
+    font-family: "Noto Sans Mono", monospace;
+    color: #6eaec4;
+    font-size: 7.2pt;
+    font-weight: 600;
+    letter-spacing: 0.9px;
+}
+
+.ceo-clock-box {
+    padding: 0 14px;
+    border-left: 1px solid rgba(0, 245, 255, 0.22);
+    border-right: 1px solid rgba(0, 245, 255, 0.22);
+}
+
+.ceo-clock-time {
+    font-family: "Noto Sans Mono", monospace;
+    color: #ebffff;
+    font-size: 13.5pt;
+    font-weight: 800;
+    letter-spacing: 1.4px;
+    font-feature-settings: "tnum";
+    text-shadow: 0 0 12px rgba(0, 245, 255, 0.6);
+}
+
+.ceo-clock-date {
+    font-family: "Noto Sans Mono", monospace;
+    color: #00d8e8;
+    font-size: 7pt;
+    font-weight: 700;
+    letter-spacing: 1.4px;
+}
+
+.ceo-header-right {
+    spacing: 5px;
+}
+
+.ceo-telemetry-pill {
+    font-family: "Noto Sans Mono", monospace;
+    background-color: rgba(2, 10, 20, 0.70);
+    border: 1px solid rgba(0, 245, 255, 0.34);
+    border-top-width: 2px;
+    border-top-color: rgba(0, 245, 255, 0.72);
+    border-radius: 0px;
+    padding: 5px 9px;
+    color: #c2fbff;
+    font-size: 7.8pt;
+    font-weight: 700;
+    font-feature-settings: "tnum";
+}
+
+.ceo-telemetry-warn {
+    border-color: rgba(255, 210, 77, 0.85);
+    border-top-color: #ffd24d;
+    color: #ffd24d;
+    box-shadow: inset 0 0 8px rgba(255, 210, 77, 0.18);
+}
+
+.ceo-telemetry-hot {
+    border-color: rgba(255, 92, 168, 0.9);
+    border-top-color: #ff5ca8;
+    color: #ff5ca8;
+    box-shadow: inset 0 0 10px rgba(255, 92, 168, 0.24);
+}
+
+.ceo-header-btn {
+    font-family: "Noto Sans Mono", monospace;
+    color: #00f5ff;
+    font-size: 7.8pt;
+    font-weight: 800;
+    letter-spacing: 0.9px;
+    background-color: rgba(6, 24, 42, 0.76);
+    border: 1px solid rgba(0, 245, 255, 0.58);
+    border-top-width: 2px;
+    border-top-color: #00f5ff;
+    border-radius: 0px;
+    padding: 5px 11px;
+    transition-duration: 90ms;
+}
+
+.ceo-header-btn-label {
+    font-family: "Noto Sans Mono", monospace;
+    color: #00f5ff;
+    font-size: 7.8pt;
+    font-weight: 800;
+    letter-spacing: 0.9px;
+}
+
+.ceo-header-btn:hover,
+.ceo-header-btn:focus {
+    background-color: rgba(0, 245, 255, 0.24);
+    border-color: #9bfaff;
+    color: #ffffff;
+    box-shadow: 0 0 14px rgba(0, 245, 255, 0.55),
+                inset 0 0 10px rgba(0, 245, 255, 0.22);
+}
+
+.ceo-header-btn:hover .ceo-header-btn-label,
+.ceo-header-btn:focus .ceo-header-btn-label {
+    color: #ffffff;
+}
+
+.ceo-header-btn:active {
+    background-color: #00f5ff;
+    border-color: #ffffff;
+    color: #020810;
+}
+
+.ceo-header-btn:active .ceo-header-btn-label {
+    color: #020810;
+}
+
+.ceo-deck-matrix {
+    padding: 5px 8px 6px 8px;
+    spacing: 5px;
+}
+
+.ceo-band {
+    spacing: 3px;
+}
+
+.ceo-section-rail {
+    padding: 1px 2px 1px 2px;
+    spacing: 6px;
+}
+
+.ceo-section-pip {
+    font-size: 8pt;
+    font-weight: 900;
+}
+
+.ceo-section-title {
+    font-family: "Noto Sans Mono", monospace;
+    font-size: 7.3pt;
+    font-weight: 800;
+    letter-spacing: 1.6px;
+}
+
+.ceo-section-meta {
+    font-family: "Noto Sans Mono", monospace;
+    color: rgba(122, 190, 214, 0.58);
+    font-size: 6.6pt;
+    font-weight: 700;
+    letter-spacing: 1.4px;
+}
+
+.ceo-accent-cyan    { color: #00f5ff; text-shadow: 0 0 8px rgba(0, 245, 255, 0.5); }
+.ceo-accent-sky     { color: #4dd2ff; text-shadow: 0 0 8px rgba(77, 210, 255, 0.45); }
+.ceo-accent-emerald { color: #3ef0a0; text-shadow: 0 0 8px rgba(62, 240, 160, 0.48); }
+.ceo-accent-amber   { color: #ffd24d; text-shadow: 0 0 8px rgba(255, 210, 77, 0.45); }
+.ceo-accent-violet  { color: #c77dff; text-shadow: 0 0 8px rgba(199, 125, 255, 0.52); }
+.ceo-accent-rose    { color: #ff5ca8; text-shadow: 0 0 8px rgba(255, 92, 168, 0.50); }
+
+.ceo-tile {
+    background-gradient-direction: vertical;
+    background-gradient-start: rgba(4, 15, 28, 0.62);
+    background-gradient-end: rgba(2, 8, 17, 0.52);
+    border: 1px solid rgba(0, 245, 255, 0.20);
+    border-top-width: 2px;
+    border-left-width: 2px;
+    border-radius: 0px;
+    box-shadow: inset 0 1px 0 rgba(0, 245, 255, 0.12);
+    padding: 8px 11px 9px 11px;
+    text-align: left;
+    transition-duration: 95ms;
+}
+
+.ceo-tile-cyan    { border-top-color: rgba(0, 245, 255, 0.82);   border-left-color: rgba(0, 245, 255, 0.65); }
+.ceo-tile-sky     { border-top-color: rgba(77, 210, 255, 0.82);  border-left-color: rgba(77, 210, 255, 0.65); }
+.ceo-tile-emerald { border-top-color: rgba(62, 240, 160, 0.82);  border-left-color: rgba(62, 240, 160, 0.65); }
+.ceo-tile-amber   { border-top-color: rgba(255, 210, 77, 0.82);  border-left-color: rgba(255, 210, 77, 0.65); }
+.ceo-tile-violet  { border-top-color: rgba(199, 125, 255, 0.85); border-left-color: rgba(199, 125, 255, 0.68); }
+.ceo-tile-rose    { border-top-color: rgba(255, 92, 168, 0.85);  border-left-color: rgba(255, 92, 168, 0.68); }
+
+.ceo-tile:hover,
+.ceo-tile:focus {
+    background-gradient-direction: vertical;
+    background-gradient-start: rgba(0, 245, 255, 0.22);
+    background-gradient-end: rgba(4, 24, 44, 0.78);
+    border-color: #00f5ff;
+    border-top-color: #9bfaff;
+    border-left-color: #9bfaff;
+    box-shadow: 0 0 16px rgba(0, 245, 255, 0.36),
+                inset 0 0 18px rgba(0, 245, 255, 0.20);
+}
+
+.ceo-tile:active {
+    background-gradient-direction: vertical;
+    background-gradient-start: rgba(0, 245, 255, 0.44);
+    background-gradient-end: rgba(0, 180, 210, 0.34);
+    border-color: #ffffff;
+    box-shadow: 0 0 24px rgba(0, 245, 255, 0.75),
+                inset 0 0 18px rgba(255, 255, 255, 0.28);
+}
+
+.ceo-tile-code {
+    font-family: "Noto Sans Mono", monospace;
+    color: rgba(0, 245, 255, 0.52);
+    font-size: 6.8pt;
+    font-weight: 700;
+    letter-spacing: 1px;
+}
+
+.ceo-tile-title {
+    font-family: "Noto Sans Mono", "Cantarell", monospace;
+    color: #effeff;
+    font-size: 10pt;
+    font-weight: 800;
+    letter-spacing: 0.3px;
+    text-shadow: 0 1px 4px rgba(0, 0, 0, 0.85);
+}
+
+.ceo-tile-tag {
+    font-family: "Noto Sans Mono", monospace;
+    background-color: rgba(0, 245, 255, 0.10);
+    border: 1px solid rgba(0, 245, 255, 0.42);
+    border-radius: 0px;
+    padding: 1px 5px;
+    color: #00f5ff;
+    font-size: 6.4pt;
+    font-weight: 800;
+    letter-spacing: 0.8px;
+}
+
+.ceo-tile-sub {
+    color: #8cc0d4;
+    font-size: 7.5pt;
+    font-weight: 500;
+    padding-top: 2px;
+}
+
+.ceo-svc-btn {
+    background-gradient-direction: vertical;
+    background-gradient-start: rgba(3, 12, 23, 0.66);
+    background-gradient-end: rgba(2, 7, 15, 0.56);
+    border: 1px solid rgba(0, 245, 255, 0.22);
+    border-top-width: 2px;
+    border-left-width: 2px;
+    border-radius: 0px;
+    padding: 8px 11px 9px 11px;
+    transition-duration: 95ms;
+}
+
+.ceo-svc-off {
+    border-top-color: rgba(90, 126, 148, 0.55);
+    border-left-color: rgba(90, 126, 148, 0.45);
+}
+
+.ceo-svc-on {
+    background-gradient-direction: vertical;
+    background-gradient-start: rgba(8, 38, 34, 0.72);
+    background-gradient-end: rgba(3, 18, 22, 0.62);
+    border-color: rgba(62, 240, 160, 0.50);
+    border-top-color: #3ef0a0;
+    border-left-color: #3ef0a0;
+    box-shadow: inset 0 0 14px rgba(62, 240, 160, 0.14);
+}
+
+.ceo-svc-warn {
+    background-gradient-direction: vertical;
+    background-gradient-start: rgba(44, 30, 6, 0.74);
+    background-gradient-end: rgba(22, 14, 4, 0.64);
+    border-color: rgba(255, 210, 77, 0.58);
+    border-top-color: #ffd24d;
+    border-left-color: #ffd24d;
+    box-shadow: inset 0 0 14px rgba(255, 210, 77, 0.16);
+}
+
+.ceo-svc-neutral {
+    border-top-color: #00f5ff;
+    border-left-color: #00f5ff;
+}
+
+.ceo-svc-btn:hover,
+.ceo-svc-btn:focus {
+    background-gradient-direction: vertical;
+    background-gradient-start: rgba(0, 245, 255, 0.24);
+    background-gradient-end: rgba(4, 24, 44, 0.80);
+    border-color: #00f5ff;
+    border-top-color: #9bfaff;
+    border-left-color: #9bfaff;
+    box-shadow: 0 0 16px rgba(0, 245, 255, 0.42),
+                inset 0 0 14px rgba(0, 245, 255, 0.18);
+}
+
+.ceo-svc-btn:active {
+    background-color: rgba(0, 245, 255, 0.36);
+    border-color: #ffffff;
+}
+
+.ceo-svc-name {
+    font-family: "Noto Sans Mono", monospace;
+    color: #ebffff;
+    font-size: 9.2pt;
+    font-weight: 800;
+    letter-spacing: 0.6px;
+}
+
+.ceo-svc-state {
+    font-family: "Noto Sans Mono", monospace;
+    color: #8ac2d6;
+    font-size: 7.2pt;
+    font-weight: 700;
+    padding-top: 2px;
+}
+
+.ceo-svc-badge-on {
+    font-family: "Noto Sans Mono", monospace;
+    background-color: rgba(62, 240, 160, 0.16);
+    border: 1px solid #3ef0a0;
+    border-radius: 0px;
+    padding: 1px 5px;
+    color: #3ef0a0;
+    font-size: 6.4pt;
+    font-weight: 800;
+    letter-spacing: 0.8px;
+}
+
+.ceo-svc-badge-warn {
+    font-family: "Noto Sans Mono", monospace;
+    background-color: rgba(255, 210, 77, 0.18);
+    border: 1px solid #ffd24d;
+    border-radius: 0px;
+    padding: 1px 5px;
+    color: #ffd24d;
+    font-size: 6.4pt;
+    font-weight: 800;
+    letter-spacing: 0.8px;
+}
+
+.ceo-svc-badge-off {
+    font-family: "Noto Sans Mono", monospace;
+    background-color: rgba(71, 102, 122, 0.16);
+    border: 1px solid rgba(110, 148, 170, 0.42);
+    border-radius: 0px;
+    padding: 1px 5px;
+    color: #7d9eb2;
+    font-size: 6.4pt;
+    font-weight: 800;
+    letter-spacing: 0.8px;
+}
+
+.ceo-svc-badge-neutral {
+    font-family: "Noto Sans Mono", monospace;
+    background-color: rgba(0, 245, 255, 0.12);
+    border: 1px solid rgba(0, 245, 255, 0.5);
+    border-radius: 0px;
+    padding: 1px 5px;
+    color: #00f5ff;
+    font-size: 6.4pt;
+    font-weight: 800;
+    letter-spacing: 0.8px;
+}
+
+.ceo-dot-on {
+    color: #3ef0a0;
+    font-size: 8.5pt;
+    font-weight: 900;
+    text-shadow: 0 0 8px rgba(62, 240, 160, 0.85);
+}
+
+.ceo-dot-warn {
+    color: #ffd24d;
+    font-size: 8.5pt;
+    font-weight: 900;
+    text-shadow: 0 0 8px rgba(255, 210, 77, 0.85);
+}
+
+.ceo-dot-neutral {
+    color: #00f5ff;
+    font-size: 9pt;
+    font-weight: 900;
+    text-shadow: 0 0 8px rgba(0, 245, 255, 0.8);
+}
+
+.ceo-dot-off {
+    color: #466478;
+    font-size: 8.5pt;
+    font-weight: 900;
+}
+
+.ceo-footer-bar {
+    background-color: rgba(2, 8, 16, 0.78);
+    border: none;
+    border-top: 1px solid rgba(0, 245, 255, 0.36);
+    border-radius: 0px;
+    padding: 5px 12px;
+}
+
+.ceo-status-msg {
+    font-family: "Noto Sans Mono", monospace;
+    color: #00f5ff;
+    font-size: 7.5pt;
+    font-weight: 700;
+    letter-spacing: 0.6px;
+}
+
+.ceo-hint-msg {
+    font-family: "Noto Sans Mono", monospace;
+    color: #669bb2;
+    font-size: 7pt;
+    font-weight: 600;
+    letter-spacing: 0.8px;
+}
+
+.ceo-panel-toggle {
+    font-family: "Noto Sans Mono", monospace;
+    color: #00f5ff;
+    font-size: 8.5pt;
+    font-weight: 800;
+    letter-spacing: 0.8px;
+    padding: 0 8px;
+    text-shadow: 0 0 8px rgba(0, 245, 255, 0.65);
+}
+
+.ceo-panel-toggle-off {
+    color: #5f8699;
+    text-shadow: none;
+}

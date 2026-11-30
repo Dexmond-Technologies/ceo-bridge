@@ -1,0 +1,143 @@
+{
+  "brand": {
+    "title": "■ CEO BRIDGE // COMMAND CONSOLE",
+    "subtitle": "EXECUTIVE WORKSPACE // CUSTOM LINKS, APPS & LIVE TELEMETRY",
+    "panelLabel": "BRIDGE",
+    "readyMessage": "[READY] SYS > EXECUTIVE COMMAND BRIDGE ONLINE"
+  },
+  "settings": {
+    "statusPollSeconds": 8,
+    "showTelemetry": true,
+    "showServices": true,
+    "terminal": "auto",
+    "webappBrowser": "auto"
+  },
+  "sections": [
+    {
+      "id": "comms",
+      "title": "01 // COMMS, MAIL & MEETINGS",
+      "meta": "CHANNEL MATRIX",
+      "accent": "cyan",
+      "tiles": [
+        { "code": "01", "name": "Mail",     "tag": "WEB",  "sub": "Executive Inbox",          "type": "webapp", "target": "https://mail.google.com" },
+        { "code": "02", "name": "Calendar", "tag": "CAL",  "sub": "Schedule & Briefings",     "type": "webapp", "target": "https://calendar.google.com" },
+        { "code": "03", "name": "Slack",    "tag": "CHAT", "sub": "Team Channels & DMs",      "type": "webapp", "target": "https://app.slack.com" },
+        { "code": "04", "name": "Meet",     "tag": "CALL", "sub": "Instant Video Room",       "type": "url",    "target": "https://meet.google.com" },
+        { "code": "05", "name": "Zoom",     "tag": "CALL", "sub": "Executive Video Calls",    "type": "url",    "target": "https://zoom.us/join" },
+        { "code": "06", "name": "LinkedIn", "tag": "NET",  "sub": "Founder Network & Feed",   "type": "url",    "target": "https://www.linkedin.com" }
+      ]
+    },
+    {
+      "id": "deals",
+      "title": "02 // FINANCE, DEALS & CRM",
+      "meta": "REVENUE CORE",
+      "accent": "sky",
+      "tiles": [
+        { "code": "07", "name": "Stripe",     "tag": "REV",  "sub": "MRR, Payouts & Billing",  "type": "webapp", "target": "https://dashboard.stripe.com" },
+        { "code": "08", "name": "CRM",        "tag": "DEAL", "sub": "Pipeline & Accounts",     "type": "webapp", "target": "https://app.hubspot.com" },
+        { "code": "09", "name": "Notion",     "tag": "DOCS", "sub": "Company Wiki & Specs",    "type": "webapp", "target": "https://www.notion.so" },
+        { "code": "10", "name": "Drive",      "tag": "FILE", "sub": "Contracts & Data Room",   "type": "url",    "target": "https://drive.google.com" },
+        { "code": "11", "name": "Linear",     "tag": "ROAD", "sub": "Roadmap & Sprints",       "type": "webapp", "target": "https://linear.app" },
+        { "code": "12", "name": "Pitch Deck", "tag": "SLD",  "sub": "Investor Slides",         "type": "url",    "target": "https://docs.google.com/presentation" }
+      ]
+    },
+    {
+      "id": "ai",
+      "title": "03 // AI, ANALYTICS & INTELLIGENCE",
+      "meta": "NEURAL & METRICS",
+      "accent": "emerald",
+      "tiles": [
+        { "code": "13", "name": "AI Assistant", "tag": "LLM",  "sub": "Research & Drafting",     "type": "webapp",   "target": "https://chatgpt.com" },
+        { "code": "14", "name": "Local Ollama", "tag": "CLI",  "sub": "Offline Private AI",      "type": "terminal", "target": "ollama list; exec ${SHELL:-/bin/bash}" },
+        { "code": "15", "name": "Analytics",    "tag": "KPI",  "sub": "Product Telemetry",       "type": "webapp",   "target": "https://app.posthog.com" },
+        { "code": "16", "name": "GitHub",       "tag": "CODE", "sub": "Repos & Releases",        "type": "url",      "target": "https://github.com" },
+        { "code": "17", "name": "Figma",        "tag": "UI",   "sub": "Design & Brand Assets",   "type": "url",      "target": "https://www.figma.com" },
+        { "code": "18", "name": "Perplexity",   "tag": "SCAN", "sub": "Market & Competitor",     "type": "url",      "target": "https://www.perplexity.ai" }
+      ]
+    },
+    {
+      "id": "security",
+      "title": "04 // SECURITY, CLOUD & INFRASTRUCTURE",
+      "meta": "ZERO-TRUST OPS",
+      "accent": "amber",
+      "tiles": [
+        { "code": "19", "name": "Vault",       "tag": "PASS", "sub": "Password Manager",        "type": "url",    "target": "https://vault.bitwarden.com" },
+        { "code": "20", "name": "Cloudflare",  "tag": "EDGE", "sub": "DNS, WAF & Tunnels",      "type": "url",    "target": "https://dash.cloudflare.com" },
+        { "code": "21", "name": "Cloud",       "tag": "INFRA","sub": "Servers & Billing",       "type": "url",    "target": "https://console.aws.amazon.com" },
+        { "code": "22", "name": "Tailscale",   "tag": "MESH", "sub": "Private Mesh Admin",      "type": "url",    "target": "https://login.tailscale.com/admin" },
+        { "code": "23", "name": "Status",      "tag": "UP",   "sub": "Uptime & Incidents",      "type": "url",    "target": "https://www.githubstatus.com" },
+        { "code": "24", "name": "Notes",       "tag": "BRAIN","sub": "Local Second Brain",      "type": "flatpak","target": "md.obsidian.Obsidian" }
+      ]
+    },
+    {
+      "id": "ops",
+      "title": "05 // WORKSPACE & COMMAND TOOLS",
+      "meta": "BRIDGE CONTROL",
+      "accent": "violet",
+      "tiles": [
+        { "code": "25", "name": "Terminal",   "tag": "TERM", "sub": "Command Shell",           "type": "terminal", "target": "" },
+        { "code": "26", "name": "VS Code",    "tag": "IDE",  "sub": "Code & Config Editor",    "type": "app",      "target": "code" },
+        { "code": "27", "name": "Browser",    "tag": "WEB",  "sub": "Primary Browser",         "type": "url",      "target": "https://dexmond.com" },
+        { "code": "28", "name": "Local App",  "tag": "APP",  "sub": "Internal Portal (:8080)", "type": "webapp",   "target": "http://127.0.0.1:8080", "statusKey": "local_app" },
+        { "code": "29", "name": "Files",      "tag": "FS",   "sub": "Local File Manager",      "type": "command",  "target": "xdg-open \"$HOME\"" },
+        { "code": "30", "name": "Edit Deck",  "tag": "CFG",  "sub": "Customize deck.json",     "type": "edit-config", "target": "" }
+      ]
+    }
+  ],
+  "services": [
+    {
+      "code": "S1",
+      "key": "ollama",
+      "name": "LOCAL AI",
+      "onText": "ONLINE • Open Shell",
+      "offText": "OFF • Tap Start",
+      "check": { "type": "tcp", "host": "127.0.0.1", "port": 11434 },
+      "action": { "type": "terminal", "target": "systemctl --user start ollama.service 2>/dev/null || true; ollama list; exec ${SHELL:-/bin/bash}" }
+    },
+    {
+      "code": "S2",
+      "key": "local_app",
+      "name": "LOCAL PORTAL",
+      "onText": "ONLINE • Open App",
+      "offText": "OFF • Port 8080",
+      "check": { "type": "tcp", "host": "127.0.0.1", "port": 8080 },
+      "action": { "type": "webapp", "target": "http://127.0.0.1:8080" }
+    },
+    {
+      "code": "S3",
+      "key": "syncthing",
+      "name": "SYNCTHING",
+      "onText": "ACTIVE • Open UI",
+      "offText": "OFF • Port 8384",
+      "check": { "type": "tcp", "host": "127.0.0.1", "port": 8384 },
+      "action": { "type": "url", "target": "http://127.0.0.1:8384" }
+    },
+    {
+      "code": "S4",
+      "key": "vpn",
+      "name": "VPN / MESH",
+      "onText": "ACTIVE • Status",
+      "offText": "OFF • Check Net",
+      "check": { "type": "systemd", "unit": "tailscaled.service" },
+      "action": { "type": "terminal", "target": "nmcli dev status 2>/dev/null; echo ''; tailscale status 2>/dev/null || true; read -rp 'Press Enter...'" }
+    },
+    {
+      "code": "S5",
+      "key": "docker",
+      "name": "CONTAINERS",
+      "onText": "ACTIVE • Status",
+      "offText": "OFF • Check Engine",
+      "check": { "type": "systemd", "unit": "docker.service" },
+      "action": { "type": "terminal", "target": "(docker ps 2>/dev/null || podman ps 2>/dev/null || echo 'No container runtime running'); read -rp 'Press Enter...'" }
+    },
+    {
+      "code": "S6",
+      "key": "monitor",
+      "name": "SYS MONITOR",
+      "onText": "Live Telemetry",
+      "offText": "Live Telemetry",
+      "alwaysNeutral": true,
+      "action": { "type": "terminal", "target": "command -v btop >/dev/null && btop || (command -v htop >/dev/null && htop || top)" }
+    }
+  ]
+}

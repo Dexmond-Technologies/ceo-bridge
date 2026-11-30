@@ -1,0 +1,138 @@
+#!/usr/bin/env bash
+# Generic config-driven action dispatcher for CEO Bridge.
+# Usage: ceo-bridge-action <type> [target] [extra]
+set -euo pipefail
+
+CONFIG_FILE="${CEO_BRIDGE_CONFIG:-$HOME/.config/ceo-bridge/deck.json}"
+WEBAPP_PROFILES="$HOME/.local/share/ceo-bridge/webapps"
+
+TYPE="${1:-}"
+TARGET="${2:-}"
+EXTRA="${3:-}"
+
+launch_bg() {
+  nohup "$@" >/dev/null 2>&1 &
+  disown || true
+}
+
+pick_browser() {
+  for bin in google-chrome-stable google-chrome chromium chromium-browser brave-browser microsoft-edge-stable; do
+    if command -v "$bin" >/dev/null 2>&1; then
+      echo "$bin"
+      return 0
+    fi
+  done
+  return 1
+}
+
+pick_terminal() {
+  for bin in wezterm kitty alacritty ghostty gnome-terminal konsole xfce4-terminal xterm; do
+    if command -v "$bin" >/dev/null 2>&1; then
+      echo "$bin"
+      return 0
+    fi
+  done
+  return 1
+}
+
+launch_terminal() {
+  local cmd="${1:-}"
+  local term
+  term="$(pick_terminal || true)"
+  if [ -z "$term" ]; then
+    echo "No supported terminal emulator found" >&2
+    exit 1
+  fi
+
+  case "$term" in
+    wezterm)
+      if [ -n "$cmd" ]; then
+        launch_bg "$term" start -- bash -lc "$cmd"
+      else
+        launch_bg "$term"
+      fi
+      ;;
+    gnome-terminal)
+      if [ -n "$cmd" ]; then
+        launch_bg "$term" -- bash -lc "$cmd"
+      else
+        launch_bg "$term"
+      fi
+      ;;
+    kitty|alacritty|ghostty|konsole|xfce4-terminal|xterm)
+      if [ -n "$cmd" ]; then
+        launch_bg "$term" -e bash -lc "$cmd"
+      else
+        launch_bg "$term"
+      fi
+      ;;
+  esac
+}
+
+launch_webapp() {
+  local url="$1"
+  local slug="${2:-webapp}"
+  slug="$(printf '%s' "$slug" | tr -cd 'a-zA-Z0-9_-' | tr '[:upper:]' '[:lower:]')"
+  [ -n "$slug" ] || slug="webapp"
+
+  local browser
+  browser="$(pick_browser || true)"
+  if [ -z "$browser" ]; then
+    launch_bg xdg-open "$url"
+    return 0
+  fi
+
+  local profile="$WEBAPP_PROFILES/$slug"
+  mkdir -p "$profile"
+  touch "$profile/First Run"
+
+  launch_bg "$browser" \
+    --user-data-dir="$profile" \
+    --app="$url" \
+    --class="ceo-bridge-$slug" \
+    --name="ceo-bridge-$slug" \
+    --window-size=1280,820 \
+    --no-first-run \
+    --no-default-browser-check \
+    --disable-sync
+}
+
+case "$TYPE" in
+  url)
+    [ -n "$TARGET" ] || exit 1
+    launch_bg xdg-open "$TARGET"
+    ;;
+  webapp)
+    [ -n "$TARGET" ] || exit 1
+    launch_webapp "$TARGET" "${EXTRA:-app}"
+    ;;
+  flatpak)
+    [ -n "$TARGET" ] || exit 1
+    launch_bg flatpak run "$TARGET"
+    ;;
+  app)
+    [ -n "$TARGET" ] || exit 1
+    launch_bg bash -lc "exec $TARGET"
+    ;;
+  command)
+    [ -n "$TARGET" ] || exit 1
+    launch_bg bash -lc "$TARGET"
+    ;;
+  terminal)
+    launch_terminal "$TARGET"
+    ;;
+  edit-config)
+    mkdir -p "$(dirname "$CONFIG_FILE")"
+    if command -v code >/dev/null 2>&1; then
+      launch_bg code "$CONFIG_FILE"
+    elif command -v xdg-open >/dev/null 2>&1; then
+      launch_bg xdg-open "$CONFIG_FILE"
+    else
+      launch_terminal "${EDITOR:-nano} \"$CONFIG_FILE\""
+    fi
+    ;;
+  *)
+    echo "Unknown CEO Bridge action type: $TYPE" >&2
+    exit 1
+    ;;
+esac

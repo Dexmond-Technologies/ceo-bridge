@@ -1,0 +1,8 @@
+{
+  "uuid": "ceo-bridge@dexmond.com",
+  "name": "CEO Bridge (Interactive Executive Wallpaper HUD)",
+  "description": "Config-driven futuristic executive command deck mounted natively onto the GNOME desktop wallpaper layer. Customize links, standalone webapps, local apps, and live service switches via ~/.config/ceo-bridge/deck.json.",
+  "url": "https://github.com/Dexmond-Technologies/ceo-bridge",
+  "shell-version": ["45", "46", "47", "48"],
+  "version": 1
+}

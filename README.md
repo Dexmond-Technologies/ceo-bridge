@@ -2,6 +2,13 @@
 
 **A futuristic, zero-clutter executive command console for founders and CEOs — powered by a single `deck.json` file.**
 
+![CEO Bridge Arctic Cyan HUD Demo](assets/demo-hud.gif)
+
+### 1-Line Install (Linux GNOME 40–48)
+```bash
+git clone --depth 1 https://github.com/Dexmond-Technologies/ceo-bridge.git && ./ceo-bridge/install.sh
+```
+
 Built by [Dexmond Technologies](https://dexmond.com) and released under the MIT license, **CEO Bridge** turns your desktop into a full-bleed, squared-geometry command deck with one-click access to your company links, standalone webapps, local tools, and live service health switches.
 
 ---

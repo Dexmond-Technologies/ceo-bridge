@@ -2,10 +2,23 @@
 """Config-driven single-shot telemetry & service probe for CEO Bridge."""
 import json
 import os
+import re
 import socket
 import subprocess
+import urllib.parse
 import urllib.request
 from pathlib import Path
+
+SAFE_UNIT_RE = re.compile(r"^[A-Za-z0-9_@.:-]{1,128}$")
+SAFE_IFACE_RE = re.compile(r"^[A-Za-z0-9_.:-]{1,64}$")
+
+
+class _NoRedirectHandler(urllib.request.HTTPRedirectHandler):
+    def redirect_request(self, req, fp, code, msg, headers, newurl):
+        return None
+
+
+_HTTP_OPENER = urllib.request.build_opener(_NoRedirectHandler())
 
 CONFIG_PATH = Path(os.environ.get("CEO_BRIDGE_CONFIG", "~/.config/ceo-bridge/deck.json")).expanduser()
 
@@ -75,9 +88,14 @@ def tcp_open(host, port, timeout=0.35):
 
 def http_ok(url, timeout=1.0):
     try:
+        parsed = urllib.parse.urlparse(str(url or ""))
+        if parsed.scheme not in ("http", "https") or not parsed.netloc:
+            return False
         req = urllib.request.Request(url, method="HEAD")
-        with urllib.request.urlopen(req, timeout=timeout) as resp:
-            return 200 <= resp.status < 400
+        with _HTTP_OPENER.open(req, timeout=timeout) as resp:
+            return 200 <= resp.status < 300
+    except urllib.error.HTTPError as e:
+        return 300 <= e.code < 400
     except Exception:
         return False
 
@@ -91,26 +109,32 @@ def evaluate_check(check):
     if ctype == "http":
         return http_ok(check.get("url", ""))
     if ctype == "systemd":
-        unit = check.get("unit", "")
-        if not unit:
+        unit = str(check.get("unit", ""))
+        if not unit or unit.startswith("-") or not SAFE_UNIT_RE.fullmatch(unit):
             return False
-        return run_ok(["systemctl", "is-active", "--quiet", unit])
+        return run_ok(["systemctl", "is-active", "--quiet", "--", unit])
     if ctype == "systemd-user":
-        unit = check.get("unit", "")
-        if not unit:
+        unit = str(check.get("unit", ""))
+        if not unit or unit.startswith("-") or not SAFE_UNIT_RE.fullmatch(unit):
             return False
-        return run_ok(["systemctl", "--user", "is-active", "--quiet", unit])
+        return run_ok(["systemctl", "--user", "is-active", "--quiet", "--", unit])
     if ctype == "process":
-        pattern = check.get("pattern", "")
-        if not pattern:
+        pattern = str(check.get("pattern", ""))
+        if not pattern or len(pattern) > 256:
             return False
-        return run_ok(["pgrep", "-f", pattern])
+        return run_ok(["pgrep", "-f", "--", pattern])
     if ctype == "mount":
         path = check.get("path", "")
         return bool(path) and os.path.ismount(os.path.expanduser(path))
     if ctype == "netif":
-        iface = check.get("iface", "")
-        return bool(iface) and Path(f"/sys/class/net/{iface}").exists()
+        iface = str(check.get("iface", ""))
+        if not SAFE_IFACE_RE.fullmatch(iface) or iface in (".", ".."):
+            return False
+        base = Path("/sys/class/net").resolve()
+        candidate = (base / iface).resolve()
+        if candidate.parent != base:
+            return False
+        return candidate.exists()
     return False
 
 

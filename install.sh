@@ -11,14 +11,16 @@ CFG_FILE="$CFG_DIR/deck.json"
 
 echo "=== CEO Bridge Installer ==="
 
-mkdir -p "$BIN_DIR" "$CFG_DIR"
+mkdir -p "$BIN_DIR"
+mkdir -p -m 0700 "$CFG_DIR"
 install -m 0755 "$REPO_DIR/bin/ceo-bridge-status" "$BIN_DIR/ceo-bridge-status"
 install -m 0755 "$REPO_DIR/bin/ceo-bridge-action" "$BIN_DIR/ceo-bridge-action"
 
 if [ ! -f "$CFG_FILE" ]; then
-  install -m 0644 "$REPO_DIR/config/deck.example.json" "$CFG_FILE"
+  install -m 0600 "$REPO_DIR/config/deck.example.json" "$CFG_FILE"
   echo "Created starter config: $CFG_FILE"
 else
+  chmod 0600 "$CFG_FILE" || true
   echo "Keeping existing config: $CFG_FILE"
 fi
 

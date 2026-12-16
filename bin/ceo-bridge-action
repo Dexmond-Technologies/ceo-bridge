@@ -97,22 +97,72 @@ launch_webapp() {
     --disable-sync
 }
 
+launch_terminal_argv() {
+  local term
+  term="$(pick_terminal || true)"
+  if [ -z "$term" ]; then
+    echo "No supported terminal emulator found" >&2
+    exit 1
+  fi
+  case "$term" in
+    wezterm)
+      launch_bg "$term" start -- "$@"
+      ;;
+    gnome-terminal)
+      launch_bg "$term" -- "$@"
+      ;;
+    kitty|alacritty|ghostty|konsole|xfce4-terminal|xterm)
+      launch_bg "$term" -e "$@"
+      ;;
+  esac
+}
+
+validate_http_url() {
+  case "$1" in
+    http://*|https://*)
+      return 0
+      ;;
+    *)
+      echo "Refusing non-HTTP(S) URL: $1" >&2
+      exit 1
+      ;;
+  esac
+}
+
+validate_flatpak_id() {
+  if [[ ! "$1" =~ ^[A-Za-z0-9_][A-Za-z0-9_.-]{1,127}$ ]]; then
+    echo "Invalid Flatpak application ID: $1" >&2
+    exit 1
+  fi
+}
+
+validate_app_binary() {
+  if [[ ! "$1" =~ ^[A-Za-z0-9._/@+-]{1,256}$ ]] || [[ "$1" == -* ]]; then
+    echo "Invalid app binary name/path (use type=command for shell strings): $1" >&2
+    exit 1
+  fi
+}
+
 case "$TYPE" in
   url)
     [ -n "$TARGET" ] || exit 1
+    validate_http_url "$TARGET"
     launch_bg xdg-open "$TARGET"
     ;;
   webapp)
     [ -n "$TARGET" ] || exit 1
+    validate_http_url "$TARGET"
     launch_webapp "$TARGET" "${EXTRA:-app}"
     ;;
   flatpak)
     [ -n "$TARGET" ] || exit 1
-    launch_bg flatpak run "$TARGET"
+    validate_flatpak_id "$TARGET"
+    launch_bg flatpak run -- "$TARGET"
     ;;
   app)
     [ -n "$TARGET" ] || exit 1
-    launch_bg bash -lc "exec $TARGET"
+    validate_app_binary "$TARGET"
+    launch_bg "$TARGET"
     ;;
   command)
     [ -n "$TARGET" ] || exit 1
@@ -122,13 +172,15 @@ case "$TYPE" in
     launch_terminal "$TARGET"
     ;;
   edit-config)
-    mkdir -p "$(dirname "$CONFIG_FILE")"
+    mkdir -p -m 0700 "$(dirname "$CONFIG_FILE")"
     if command -v code >/dev/null 2>&1; then
-      launch_bg code "$CONFIG_FILE"
+      launch_bg code -- "$CONFIG_FILE"
     elif command -v xdg-open >/dev/null 2>&1; then
       launch_bg xdg-open "$CONFIG_FILE"
     else
-      launch_terminal "${EDITOR:-nano} \"$CONFIG_FILE\""
+      editor_bin="${EDITOR:-nano}"
+      validate_app_binary "$editor_bin"
+      launch_terminal_argv "$editor_bin" -- "$CONFIG_FILE"
     fi
     ;;
   *)

@@ -3,6 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src 'self' data:; connect-src 'self' http://127.0.0.1:* http://localhost:*; base-uri 'none'; form-action 'none'">
 <title>CEO BRIDGE // Executive Command Console</title>
 <style>
   :root {
@@ -398,7 +399,7 @@ function render(deck) {
   document.getElementById('statusMsg').textContent = (deck.brand && deck.brand.readyMessage) || DEFAULT_DECK.brand.readyMessage;
 
   const matrix = document.getElementById('matrix');
-  matrix.innerHTML = '';
+  matrix.replaceChildren();
 
   (deck.sections || []).forEach(sec => {
     const accent = ACCENT_MAP[sec.accent] ? sec.accent : 'cyan';
@@ -407,9 +408,15 @@ function render(deck) {
 
     const rail = document.createElement('div');
     rail.className = `rail accent-${accent}`;
-    rail.innerHTML = `<span>▪</span><span class="rail-title"></span><span class="rail-meta"></span>`;
-    rail.querySelector('.rail-title').textContent = sec.title || '';
-    rail.querySelector('.rail-meta').textContent = sec.meta || '';
+    const railDot = document.createElement('span');
+    railDot.textContent = '▪';
+    const railTitle = document.createElement('span');
+    railTitle.className = 'rail-title';
+    railTitle.textContent = sec.title || '';
+    const railMeta = document.createElement('span');
+    railMeta.className = 'rail-meta';
+    railMeta.textContent = sec.meta || '';
+    rail.append(railDot, railTitle, railMeta);
     band.appendChild(rail);
 
     const grid = document.createElement('div');
@@ -424,20 +431,25 @@ function render(deck) {
         el.target = '_blank';
         el.rel = 'noopener noreferrer';
       }
-      el.innerHTML = `
-        <div class="tile-top">
-          <span class="tile-code"></span>
-          <span class="tile-tag"></span>
-        </div>
-        <div>
-          <div class="tile-name"></div>
-          <div class="tile-sub"></div>
-        </div>
-      `;
-      el.querySelector('.tile-code').textContent = tile.code || '--';
-      el.querySelector('.tile-tag').textContent = tile.tag || (tile.type || 'LINK').toUpperCase();
-      el.querySelector('.tile-name').textContent = tile.name || 'Untitled';
-      el.querySelector('.tile-sub').textContent = tile.sub || tile.target || '';
+      const tileTop = document.createElement('div');
+      tileTop.className = 'tile-top';
+      const tileCode = document.createElement('span');
+      tileCode.className = 'tile-code';
+      tileCode.textContent = tile.code || '--';
+      const tileTag = document.createElement('span');
+      tileTag.className = 'tile-tag';
+      tileTag.textContent = tile.tag || (tile.type || 'LINK').toUpperCase();
+      tileTop.append(tileCode, tileTag);
+
+      const tileBody = document.createElement('div');
+      const tileName = document.createElement('div');
+      tileName.className = 'tile-name';
+      tileName.textContent = tile.name || 'Untitled';
+      const tileSub = document.createElement('div');
+      tileSub.className = 'tile-sub';
+      tileSub.textContent = tile.sub || tile.target || '';
+      tileBody.append(tileName, tileSub);
+      el.append(tileTop, tileBody);
       el.addEventListener('click', () => {
         if (!isHttp && tile.type === 'edit-config') {
           openEditor();
